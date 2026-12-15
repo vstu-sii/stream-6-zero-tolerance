@@ -1,0 +1,23 @@
+{
+  "A": {
+    "n": 18,
+    "false_alarms": 6,
+    "arithmetic_classified": 0,
+    "first_step_correct": 8,
+    "seconds": 35.6707478999997
+  },
+  "B": {
+    "n": 18,
+    "false_alarms": 6,
+    "arithmetic_classified": 0,
+    "first_step_correct": 10,
+    "seconds": 33.232258899999124
+  },
+  "C": {
+    "n": 18,
+    "false_alarms": 4,
+    "arithmetic_classified": 0,
+    "first_step_correct": 12,
+    "seconds": 58.1688135000004
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "E1": {
+    "status": "verified_correct",
+    "first_error_step": null
+  },
+  "E2": {
+    "status": "verified_correct",
+    "first_error_step": null
+  },
+  "E3": {
+    "status": "unverified",
+    "first_error_step": null
+  },
+  "E4": {
+    "status": "verified_correct",
+    "first_error_step": null
+  },
+  "E5": {
+    "status": "unverified",
+    "first_error_step": null
+  },
+  "E6": {
+    "status": "unverified",
+    "first_error_step": null
+  },
+  "E7": {
+    "status": "verified_error",
+    "first_error_step": null
+  },
+  "E8": {
+    "status": "unverified",
+    "first_error_step": null
+  },
+  "E9": {
+    "status": "unverified",
+    "first_error_step": null
+  },
+  "E10": {
+    "status": "verified_correct",
+    "first_error_step": null
+  },
+  "E11": {
+    "status": "verified_error",
+    "first_error_step": 1
+  },
+  "E12": {
+    "status": "verified_error",
+    "first_error_step": 1
+  },
+  "E13": {
+    "status": "unverified",
+    "first_error_step": null
+  }
+}

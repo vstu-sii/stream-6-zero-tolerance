@@ -1,0 +1,274 @@
+[
+  {
+    "id": "E1",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "claims": [
+            {
+              "op": "derivative",
+              "function": "(x+2)**2",
+              "result": "2*x+4"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "E2",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "claims": [
+            {
+              "op": "equal",
+              "left": "x*x+2*x+1",
+              "right": "(x+1)**2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "E3",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "claims": [
+            {
+              "op": "equal",
+              "left": "(x*x-1)/(x-1)",
+              "right": "x+1"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "E4",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "claims": [
+            {
+              "op": "equal",
+              "left": "(x*x-1)/(x-1)",
+              "right": "x+1",
+              "exclude": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "E5",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "claims": [
+            {
+              "op": "limit",
+              "function": "1/x",
+              "point": "0",
+              "result": "0"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "E6",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "claims": [
+            {
+              "op": "product",
+              "a": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "b": [
+                [
+                  3,
+                  4
+                ]
+              ],
+              "result": [
+                [
+                  3,
+                  8
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "E7",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "claims": [
+            {
+              "op": "natural_language"
+            }
+          ]
+        },
+        {
+          "claims": [
+            {
+              "op": "equal",
+              "left": "2+3",
+              "right": "6"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "E8",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "claims": [
+            {
+              "op": "equal",
+              "left": "2+3",
+              "right": "5"
+            }
+          ]
+        },
+        {
+          "claims": [
+            {
+              "op": "natural_language"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "E9",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "claims": [
+            {
+              "op": "equal",
+              "left": "__import__('os').system('echo unsafe')",
+              "right": "0"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "E10",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "claims": [
+            {
+              "op": "product",
+              "a": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "b": [
+                [
+                  3
+                ],
+                [
+                  4
+                ]
+              ],
+              "result": [
+                [
+                  11
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "E11",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "claims": [
+            {
+              "op": "derivative",
+              "function": "x**3",
+              "result": "2*x"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "E12",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "claims": [
+            {
+              "op": "equal",
+              "left": "x**2",
+              "right": "x"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "E13",
+    "data": {
+      "final_claim": false,
+      "steps": [
+        {
+          "claims": [
+            {
+              "op": "equal",
+              "left": "x",
+              "right": "x"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

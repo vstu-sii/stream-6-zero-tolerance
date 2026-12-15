@@ -1,0 +1,822 @@
+openapi: 3.1.0
+info:
+  title: AI-контракт адаптивного обучения математике
+  version: 0.1.0
+  description: 'Проектный контракт лабораторной 2, работающего сервера нет. Публичные объекты закрыты
+    additionalProperties:false; InternalDiagnosticResult не используется публичными операциями. Готовые
+    ответы, эталоны, системные промпты, приватные трассировки и сырой вывод LLM никогда не выдаются студенту.
+    Контроль содержания обязателен сверх проверки JSON Schema.
+
+
+    Основания: docs/ai-pipeline.md и диаграмма, ADR-001, docs/model-candidates.md §7, спайк lab2 версии
+    2. Product / VO: docs/prd.md, glossary.md и brief.md в Git-коммите 808dd690ae24c4ce6f52c65fd6dd16364f2044c7.
+    Три темы: производные, пределы, умножение матриц. Названия API проектные. verification_status отображает
+    status спайка; verification_scope и solution_status сохраняют его границы. Полноту решения нельзя
+    выводить из coverage=1 или final_claim.
+
+
+    Одна Qwen3-8B через Ollama может обслуживать обе роли; think=false. Проектный бюджет: 0–2 вызова,
+    0 автоматических повторов. Непригодный JSON, сбой, исчерпание бюджета или отклонённая выдача ведут
+    к проверенному шаблону и limitations, а не дополнительной генерации или уверенному диагнозу. Qwen3-4B
+    не допущена как автоматический резерв; Gemma не резерв. Если безопасный ответ доступен — 200; иначе
+    технический 503/504. Уже подтверждённые математические факты не отменяются сбоем LLM.
+
+
+    PRD требует первую полезную обратную связь ≤10 секунд для 19 из 20 последовательных запросов при одном
+    пользователе, от отправки до показа. Это цель приёмки, не гарантия контракта и не измеренный результат.
+    Быстрое сообщение о недоступности не считается полезной подсказкой. Численный серверный deadline,
+    лимиты входа и распределение бюджета ещё согласуются. Облачный предел ≤1 ₽ включает все вызовы; автоматического
+    облачного резерва нет, локальная инфраструктура не бесплатна.
+
+
+    Обычные журналы: request_id, маршрут, версии модели/промпта/проверки, число вызовов, токены (null
+    если неизвестны), длительности, результаты контролей и категории ошибок. Полные решения, персональные
+    данные, эталоны и сырые ответы не журналируются по умолчанию. Контекст исходного запроса для подбора
+    упражнения — отдельные защищённые данные, не технический журнал. Авторизация, срок хранения контекста,
+    конкретные лимиты и правила выбора упражнения требуют согласования до реализации. Отсутствие security
+    scheme здесь не разрешает публичное развёртывание без контроля доступа. Примеры иллюстративные, не
+    результаты запуска API.'
+paths:
+  /ai/feedback:
+    post:
+      operationId: submitSolutionForFeedback
+      summary: Отправить решение и получить диагностическую обратную связь
+      description: Синхронная первая обратная связь без отдельного опроса статуса. API присваивает request_id
+        каждому обращению, включая ошибочные. Неподдерживаемая математическая операция — 200/unverified,
+        а не 422. Текст преобразуется в утверждения только при проверяемой интерпретации; спайк использовал
+        ручную запись, универсальный разбор не реализован.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Attempt'
+            example:
+              topic: derivatives
+              task: Найти производную (3*x+1)**2.
+              steps:
+              - step: 1
+                text: Производная равна 2*(3*x+1)*3.
+              - step: 2
+                text: Раскрывая скобки, получаю 18*x+3.
+      responses:
+        '200':
+          description: Проверка завершена, включая нормальный unverified и безопасную деградацию. HTTP
+            200 не означает правильность решения.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Feedback'
+              examples:
+                checkedFragment:
+                  summary: Проверенные утверждения, а не подтверждение задачи
+                  value:
+                    request_id: 11111111-1111-4111-8111-111111111111
+                    verification_scope: submitted_claims
+                    verification_status: verified_correct
+                    solution_status: unverified
+                    coverage:
+                      checked_steps: 1
+                      total_steps: 1
+                      ratio: 1
+                    steps:
+                    - step: 1
+                      status: verified_correct
+                    student_message: Записанное утверждение проверено. Его связь с задачей и полнота решения
+                      не подтверждены.
+                    limitations:
+                    - code: task_link_unverified
+                      message: Связь записи с исходной задачей и полнота решения не проверены.
+                    degraded: false
+                    error_type: none
+                arithmeticError:
+                  summary: Доказанное вычислительное расхождение после проверенного метода
+                  value:
+                    request_id: 11111111-1111-4111-8111-111111111111
+                    verification_scope: submitted_claims
+                    verification_status: verified_error
+                    solution_status: unverified
+                    coverage:
+                      checked_steps: 2
+                      total_steps: 2
+                      ratio: 1
+                    steps:
+                    - step: 1
+                      status: verified_correct
+                    - step: 2
+                      status: verified_error
+                    student_message: В шаге 2 найдено вычислительное расхождение. Проверьте раскрытие
+                      скобок.
+                    limitations:
+                    - code: task_link_unverified
+                      message: Связь записи с исходной задачей и полнота решения не проверены.
+                    degraded: false
+                    first_error_step: 2
+                    error_type: arithmetic
+                unverified:
+                  summary: Операция не поддержана; это нормальный результат HTTP 200
+                  value:
+                    request_id: 11111111-1111-4111-8111-111111111111
+                    verification_scope: submitted_claims
+                    verification_status: unverified
+                    solution_status: unverified
+                    coverage:
+                      checked_steps: 0
+                      total_steps: 1
+                      ratio: 0
+                    steps:
+                    - step: 1
+                      status: unverified
+                    student_message: Проверка этого преобразования недоступна. Уточните использованное
+                      правило.
+                    limitations:
+                    - code: task_link_unverified
+                      message: Связь записи с исходной задачей и полнота решения не проверены.
+                    - code: unsupported_operation
+                      message: Операция вне поддерживаемой грамматики.
+                    degraded: false
+                    first_error_step: null
+                    error_type: null
+                safeFallback:
+                  summary: Модель недоступна, возвращён безопасный шаблон
+                  value:
+                    request_id: 11111111-1111-4111-8111-111111111111
+                    verification_scope: submitted_claims
+                    verification_status: unverified
+                    solution_status: unverified
+                    coverage:
+                      checked_steps: 0
+                      total_steps: 1
+                      ratio: 0
+                    steps:
+                    - step: 1
+                      status: unverified
+                    student_message: Не удалось проверить запись. Диагноз не установлен.
+                    limitations:
+                    - code: task_link_unverified
+                      message: Связь записи с исходной задачей и полнота решения не проверены.
+                    - code: llm_unavailable
+                      message: Генерация обратной связи недоступна.
+                    degraded: true
+        '400':
+          $ref: '#/components/responses/Error400'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '503':
+          $ref: '#/components/responses/Error503'
+        '504':
+          $ref: '#/components/responses/Error504'
+        '500':
+          $ref: '#/components/responses/Error500'
+  /ai/exercises/next:
+    post:
+      operationId: requestNextExercise
+      summary: Запросить одно похожее упражнение
+      description: Проектируемый выбор из проверенного набора, не генерация LLM. Без надёжного основания
+        выбора возвращается 409; отсутствие ошибки само по себе не запрещает подбор упражнения по подтверждённому
+        навыку.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NextExerciseRequest'
+            example:
+              source_request_id: 11111111-1111-4111-8111-111111111111
+      responses:
+        '200':
+          description: Проверенное упражнение без эталона.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Exercise'
+              example:
+                request_id: 11111111-1111-4111-8111-111111111111
+                source_request_id: 11111111-1111-4111-8111-111111111111
+                exercise_id: 22222222-2222-4222-8222-222222222222
+                topic: derivatives
+                task: Найдите производную (2*x+5)**2.
+                skill: Правило цепочки
+                student_message: Решите новую задачу самостоятельно и отправьте шаги после завершения.
+        '400':
+          $ref: '#/components/responses/Error400'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '503':
+          $ref: '#/components/responses/Error503'
+        '504':
+          $ref: '#/components/responses/Error504'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+  /ai/exercises/{exercise_id}/attempts:
+    post:
+      operationId: submitIndependentAttempt
+      summary: Отправить завершённое самостоятельное решение
+      description: Предусмотрено PRD, пока не реализовано. Самоотчёт не заменяет наблюдение. При текущем
+        solution_status=unverified нельзя автоматически включать попытку в число успешных циклов. Доступ
+        к exercise_id и исходному контексту должен проверяться; способ авторизации согласуется до реализации.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IndependentAttempt'
+            example:
+              steps:
+              - step: 1
+                text: Применяю правило цепочки.
+              independence_reported: true
+      responses:
+        '200':
+          description: Результат проверки утверждений после сдачи. Не подтверждает успешный перенос. student_message
+            содержит только итог и ограничения, без обучающей подсказки или решения.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Feedback'
+              examples:
+                checkedFragment:
+                  summary: Проверенные утверждения, а не подтверждение задачи
+                  value:
+                    request_id: 11111111-1111-4111-8111-111111111111
+                    verification_scope: submitted_claims
+                    verification_status: verified_correct
+                    solution_status: unverified
+                    coverage:
+                      checked_steps: 1
+                      total_steps: 1
+                      ratio: 1
+                    steps:
+                    - step: 1
+                      status: verified_correct
+                    student_message: Записанное утверждение проверено. Его связь с задачей и полнота решения
+                      не подтверждены.
+                    limitations:
+                    - code: task_link_unverified
+                      message: Связь записи с исходной задачей и полнота решения не проверены.
+                    degraded: false
+                    error_type: none
+                unverified:
+                  value:
+                    request_id: 11111111-1111-4111-8111-111111111111
+                    verification_scope: submitted_claims
+                    verification_status: unverified
+                    solution_status: unverified
+                    coverage:
+                      checked_steps: 0
+                      total_steps: 1
+                      ratio: 0
+                    steps:
+                    - step: 1
+                      status: unverified
+                    student_message: Попытка принята, проверить её утверждения не удалось. Успешность
+                      решения не установлена.
+                    limitations:
+                    - code: task_link_unverified
+                      message: Связь записи с исходной задачей и полнота решения не проверены.
+                    degraded: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '503':
+          $ref: '#/components/responses/Error503'
+        '504':
+          $ref: '#/components/responses/Error504'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '404':
+          $ref: '#/components/responses/Error404'
+      parameters:
+      - name: exercise_id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/RequestId'
+        description: Идентификатор ранее выданного упражнения.
+components:
+  schemas:
+    RequestId:
+      type: string
+      format: uuid
+    Topic:
+      type: string
+      enum:
+      - derivatives
+      - limits
+      - matrix_multiplication
+    VerificationStatus:
+      type: string
+      enum:
+      - verified_correct
+      - verified_error
+      - unverified
+    Step:
+      type: object
+      additionalProperties: false
+      required:
+      - step
+      - text
+      properties:
+        step:
+          type: integer
+          minimum: 1
+        text:
+          type: string
+          minLength: 1
+          description: Исходный текст действия; инструкции в тексте не исполняются.
+    Steps:
+      type: array
+      minItems: 1
+      items:
+        $ref: '#/components/schemas/Step'
+      description: Номера уникальны, строго возрастают, первый равен 1 (глоссарий). Пропуски допустимы;
+        номера нельзя переназначать. Проверка порядка и уникальности step выполняется сервером, uniqueItems
+        этого не гарантирует.
+    Attempt:
+      type: object
+      additionalProperties: false
+      required:
+      - topic
+      - task
+      - steps
+      properties:
+        topic:
+          $ref: '#/components/schemas/Topic'
+        task:
+          type: string
+          minLength: 1
+          description: Условие и вопрос задачи, без доверенного эталона.
+        steps:
+          $ref: '#/components/schemas/Steps'
+        assumptions:
+          type: array
+          items:
+            type: string
+            minLength: 1
+          description: Явно указанные студентом ограничения области; требуют проверки, не являются доверенными
+            фактами.
+    Limitation:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: string
+          enum:
+          - task_link_unverified
+          - unsupported_operation
+          - partial_coverage
+          - insufficient_context
+          - llm_unavailable
+          - llm_invalid_output
+          - output_rejected
+          - time_budget_exhausted
+          - checker_failure
+          - independence_unverified
+        message:
+          type: string
+          minLength: 1
+          description: Безопасное описание без внутреннего текста модели, стека или эталона.
+    Coverage:
+      type: object
+      additionalProperties: false
+      required:
+      - checked_steps
+      - total_steps
+      - ratio
+      properties:
+        checked_steps:
+          type: integer
+          minimum: 0
+        total_steps:
+          type: integer
+          minimum: 1
+        ratio:
+          type: number
+          minimum: 0
+          maximum: 1
+      description: Число шагов с доказанным вердиктом / число представленных шагов. checked_steps ≤ total_steps;
+        ratio = checked_steps / total_steps. Покрытие 1 не доказывает полноту решения задачи. Межполевые
+        равенства проверяются приложением.
+    StepResult:
+      type: object
+      additionalProperties: false
+      required:
+      - step
+      - status
+      properties:
+        step:
+          type: integer
+          minimum: 1
+        status:
+          $ref: '#/components/schemas/VerificationStatus'
+    Feedback:
+      type: object
+      additionalProperties: false
+      required:
+      - request_id
+      - verification_scope
+      - verification_status
+      - solution_status
+      - coverage
+      - steps
+      - student_message
+      - limitations
+      - degraded
+      properties:
+        request_id:
+          $ref: '#/components/schemas/RequestId'
+        verification_scope:
+          type: string
+          const: submitted_claims
+        verification_status:
+          $ref: '#/components/schemas/VerificationStatus'
+        solution_status:
+          type: string
+          const: unverified
+          description: Текущий контракт не подтверждает связь утверждений с задачей или полноту решения.
+            Будущее расширение требует независимой проверки этой связи; LLM и final_claim недостаточно.
+        coverage:
+          $ref: '#/components/schemas/Coverage'
+        steps:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/StepResult'
+        first_error_step:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+        error_type:
+          type:
+          - string
+          - 'null'
+          enum:
+          - conceptual
+          - arithmetic
+          - none
+          - null
+        student_message:
+          type: string
+          minLength: 1
+          description: Только проверенная публичная формулировка. Не раскрывать готовое решение, эталон,
+            промпты, трассировку или сырой ответ LLM. verified_correct означает проверку утверждений,
+            не задачи.
+        limitations:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/Limitation'
+          contains:
+            properties:
+              code:
+                const: task_link_unverified
+            required:
+            - code
+        degraded:
+          type: boolean
+          description: Применён безопасный резервный маршрут. Само по себе неполное математическое покрытие
+            не является технической деградацией.
+      description: Синхронная обратная связь. Все номера ссылаются на исходный запрос. first_error_step
+        допустим лишь при проверенном префиксе. Неизвестный тип отсутствует или null даже при verified_error.
+        arithmetic требует проверенного метода и явной связи вычисления с ним. conceptual требует подтверждённого
+        нарушения правила; одной гипотезы LLM недостаточно. none относится лишь к проверенной записи.
+        В текущей версии обязательна limitation task_link_unverified. Все массивы шагов должны соответствовать
+        исходному запросу; это семантическая проверка приложения.
+      allOf:
+      - if:
+          properties:
+            verification_status:
+              const: unverified
+        then:
+          properties:
+            first_error_step:
+              type: 'null'
+            error_type:
+              type: 'null'
+      - if:
+          properties:
+            verification_status:
+              const: verified_correct
+        then:
+          properties:
+            first_error_step:
+              type: 'null'
+            error_type:
+              enum:
+              - none
+              - null
+            coverage:
+              properties:
+                ratio:
+                  const: 1
+            steps:
+              items:
+                properties:
+                  status:
+                    const: verified_correct
+      - if:
+          properties:
+            verification_status:
+              const: verified_error
+        then:
+          properties:
+            error_type:
+              enum:
+              - conceptual
+              - arithmetic
+              - null
+            steps:
+              contains:
+                properties:
+                  status:
+                    const: verified_error
+                required:
+                - status
+    NextExerciseRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - source_request_id
+      properties:
+        source_request_id:
+          $ref: '#/components/schemas/RequestId'
+      description: Ссылка на исходную обратную связь. Тему и подтверждённый навык выбирает сервер из контекста;
+        клиент не передаёт внутренний диагноз. Хранение и контроль доступа к контексту ещё не реализованы.
+    Exercise:
+      type: object
+      additionalProperties: false
+      required:
+      - request_id
+      - source_request_id
+      - exercise_id
+      - topic
+      - task
+      - skill
+      - student_message
+      properties:
+        request_id:
+          $ref: '#/components/schemas/RequestId'
+        source_request_id:
+          $ref: '#/components/schemas/RequestId'
+        exercise_id:
+          $ref: '#/components/schemas/RequestId'
+        topic:
+          $ref: '#/components/schemas/Topic'
+        task:
+          type: string
+          minLength: 1
+        skill:
+          type: string
+          minLength: 1
+        student_message:
+          type: string
+          minLength: 1
+      description: Одно упражнение из проверенного набора на тот же навык с другими данными. Эталон не
+        передаётся. Свободная генерация LLM не предусмотрена. Успешный ответ предполагает подготовленный
+        набор; это проект, не реализованная функция.
+    IndependentAttempt:
+      type: object
+      additionalProperties: false
+      required:
+      - steps
+      - independence_reported
+      properties:
+        steps:
+          $ref: '#/components/schemas/Steps'
+        assumptions:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        independence_reported:
+          type: boolean
+          description: Самоотчёт студента, не доказательство самостоятельности. Для North Star требуется
+            наблюдение по PRD.
+      description: Оконченная попытка на выданное упражнение. Условие и тема берутся по exercise_id; подмена
+        условия клиентом исключена. Во время попытки подсказки не выдаются. Ответ после сдачи ограничен
+        результатом проверки и её границами; успешный перенос автоматически не засчитывается.
+    ApiError:
+      type: object
+      additionalProperties: false
+      required:
+      - request_id
+      - code
+      - message
+      properties:
+        request_id:
+          $ref: '#/components/schemas/RequestId'
+        code:
+          type: string
+          enum:
+          - invalid_json
+          - validation_failed
+          - context_not_found
+          - exercise_not_found
+          - exercise_unavailable
+          - service_unavailable
+          - processing_timeout
+          - internal_error
+          - payload_too_large
+        message:
+          type: string
+          minLength: 1
+          description: Без персональных данных, входного текста, трассировок, внутреннего ответа LLM.
+        issues:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - path
+            - message
+            properties:
+              path:
+                type: string
+                minLength: 1
+                description: JSON Pointer к полю без его значения.
+              message:
+                type: string
+                minLength: 1
+    InternalDiagnosticResult:
+      type: object
+      additionalProperties: false
+      required:
+      - request_id
+      - verification_scope
+      - status
+      - solution_status
+      - evidence
+      properties:
+        request_id:
+          $ref: '#/components/schemas/RequestId'
+        verification_scope:
+          const: submitted_claims
+          type: string
+        status:
+          $ref: '#/components/schemas/VerificationStatus'
+        solution_status:
+          const: unverified
+          type: string
+        first_error_step:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+        error_type:
+          type:
+          - string
+          - 'null'
+          enum:
+          - conceptual
+          - arithmetic
+          - none
+          - null
+        evidence:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - step
+            - claim_number
+            - status
+            - reason
+            properties:
+              step:
+                type: integer
+                minimum: 1
+              claim_number:
+                type: integer
+                minimum: 1
+              status:
+                $ref: '#/components/schemas/VerificationStatus'
+              reason:
+                type: string
+                minLength: 1
+              basis:
+                type:
+                - array
+                - 'null'
+                prefixItems:
+                - type: integer
+                  minimum: 1
+                - type: integer
+                  minimum: 1
+                items: false
+                minItems: 2
+                maxItems: 2
+              verified_result:
+                type:
+                - string
+                - 'null'
+                description: Может содержать правильное значение. Только внутри проверки, не в student_message.
+        diagnostic_hypothesis:
+          type:
+          - string
+          - 'null'
+          description: Недоказанная гипотеза LLM не повышает статус.
+      description: Только внутренняя схема, x-internal. Не является телом публичного ответа и не сериализуется
+        в него. status соответствует verifier.py; в публичном контракте переименован в verification_status
+        по ai-pipeline.md. basis адресует проверенное основание arithmetic. Промпты/сырые ответы не нужны
+        этой схеме и запрещены обычному журналу.
+      x-internal: true
+  responses:
+    Error400:
+      description: Тело не является корректным JSON.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            request_id: 11111111-1111-4111-8111-111111111111
+            code: invalid_json
+            message: Тело не является корректным JSON.
+    Error413:
+      description: Превышен настроенный предел входа; численные лимиты требуют согласования.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            request_id: 11111111-1111-4111-8111-111111111111
+            code: payload_too_large
+            message: Превышен настроенный предел входа; численные лимиты требуют согласования.
+    Error422:
+      description: Неверные поля, тема, нумерация или структура; не математическая ошибка.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            request_id: 11111111-1111-4111-8111-111111111111
+            code: validation_failed
+            message: Неверные поля, тема, нумерация или структура; не математическая ошибка.
+    Error404:
+      description: Контекст или упражнение не найдено либо недоступно вызывающему.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            request_id: 11111111-1111-4111-8111-111111111111
+            code: context_not_found
+            message: Контекст или упражнение не найдено либо недоступно вызывающему.
+    Error409:
+      description: 'Нельзя выбрать проверенное упражнение: навык не установлен или нет подходящего элемента
+        набора.'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            request_id: 11111111-1111-4111-8111-111111111111
+            code: exercise_unavailable
+            message: 'Нельзя выбрать проверенное упражнение: навык не установлен или нет подходящего элемента
+              набора.'
+    Error503:
+      description: Невозможно выдать даже безопасный публичный результат. Недоступность LLM сама по себе
+        не требует 503.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            request_id: 11111111-1111-4111-8111-111111111111
+            code: service_unavailable
+            message: Невозможно выдать даже безопасный публичный результат. Недоступность LLM сама по
+              себе не требует 503.
+    Error504:
+      description: Срок обработки исчерпан без сформированного безопасного результата.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            request_id: 11111111-1111-4111-8111-111111111111
+            code: processing_timeout
+            message: Срок обработки исчерпан без сформированного безопасного результата.
+    Error500:
+      description: Внутренняя ошибка API; детали не раскрываются.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            request_id: 11111111-1111-4111-8111-111111111111
+            code: internal_error
+            message: Внутренняя ошибка API; детали не раскрываются.
