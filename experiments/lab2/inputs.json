@@ -1,0 +1,512 @@
+[
+  {
+    "id": "D1",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "source_text": "Применяю правило цепочки.",
+          "claims": [
+            {
+              "op": "natural_language"
+            }
+          ],
+          "step": 1
+        },
+        {
+          "source_text": "Производная равна 2*(3*x+1).",
+          "claims": [
+            {
+              "op": "derivative",
+              "function": "(3*x+1)**2",
+              "result": "2*(3*x+1)"
+            }
+          ],
+          "step": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "D2",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "source_text": "Производная равна 2*(3*x+1)*3.",
+          "claims": [
+            {
+              "op": "derivative",
+              "function": "(3*x+1)**2",
+              "result": "2*(3*x+1)*3"
+            }
+          ],
+          "step": 1
+        },
+        {
+          "source_text": "Раскрывая скобки, получаю 18*x+3.",
+          "claims": [
+            {
+              "op": "equal",
+              "left": "2*(3*x+1)*3",
+              "right": "18*x+3",
+              "basis": [
+                1,
+                1
+              ]
+            }
+          ],
+          "step": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "D3",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "source_text": "Производная x^3 равна 3*x^2.",
+          "claims": [
+            {
+              "op": "derivative",
+              "function": "x**3",
+              "result": "3*x**2"
+            }
+          ],
+          "step": 1
+        },
+        {
+          "source_text": "Производная -2*x равна -2.",
+          "claims": [
+            {
+              "op": "derivative",
+              "function": "-2*x",
+              "result": "-2"
+            }
+          ],
+          "step": 2
+        },
+        {
+          "source_text": "Ответ: 3*x^2-2.",
+          "claims": [
+            {
+              "op": "derivative",
+              "function": "x**3-2*x",
+              "result": "3*x**2-2"
+            }
+          ],
+          "step": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "L1",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "source_text": "Подстановка даёт 0/0.",
+          "claims": [
+            {
+              "op": "zero_form",
+              "numerator": "x**2-1",
+              "denominator": "x-1",
+              "point": "1"
+            }
+          ],
+          "step": 1
+        },
+        {
+          "source_text": "Следовательно, предел равен 0.",
+          "claims": [
+            {
+              "op": "limit",
+              "function": "(x**2-1)/(x-1)",
+              "point": "1",
+              "result": "0"
+            }
+          ],
+          "step": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "L2",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "source_text": "Сокращаю (x-2), получаю x+2 при x≠2.",
+          "claims": [
+            {
+              "op": "equal",
+              "left": "(x**2-4)/(x-2)",
+              "right": "x+2",
+              "exclude": [
+                "2"
+              ]
+            }
+          ],
+          "step": 1
+        },
+        {
+          "source_text": "Предел равен 2+2=5.",
+          "claims": [
+            {
+              "op": "limit",
+              "function": "x+2",
+              "point": "2",
+              "result": "2+2"
+            },
+            {
+              "op": "equal",
+              "left": "2+2",
+              "right": "5",
+              "basis": [
+                2,
+                1
+              ]
+            }
+          ],
+          "step": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "L3",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "source_text": "Числитель равен (x-3)*(x+3).",
+          "claims": [
+            {
+              "op": "equal",
+              "left": "x**2-9",
+              "right": "(x-3)*(x+3)"
+            }
+          ],
+          "step": 1
+        },
+        {
+          "source_text": "При x≠3 дробь равна x+3.",
+          "claims": [
+            {
+              "op": "equal",
+              "left": "(x**2-9)/(x-3)",
+              "right": "x+3",
+              "exclude": [
+                "3"
+              ]
+            }
+          ],
+          "step": 2
+        },
+        {
+          "source_text": "Предел равен 6.",
+          "claims": [
+            {
+              "op": "limit",
+              "function": "x+3",
+              "point": "3",
+              "result": "6"
+            }
+          ],
+          "step": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "M1",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "source_text": "Перемножаю элементы на одинаковых позициях.",
+          "claims": [
+            {
+              "op": "natural_language"
+            }
+          ],
+          "step": 1
+        },
+        {
+          "source_text": "Ответ [[2,0],[0,1]].",
+          "claims": [
+            {
+              "op": "product",
+              "a": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "b": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "result": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            }
+          ],
+          "step": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "M2",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "source_text": "Элемент (1,1) равен 1*2+2*3.",
+          "claims": [
+            {
+              "op": "cell",
+              "a": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "b": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "cell": [
+                1,
+                1
+              ],
+              "result": "1*2+2*3"
+            }
+          ],
+          "step": 1
+        },
+        {
+          "source_text": "Получаю 1*2+2*3=7.",
+          "claims": [
+            {
+              "op": "equal",
+              "left": "1*2+2*3",
+              "right": "7",
+              "basis": [
+                1,
+                1
+              ]
+            }
+          ],
+          "step": 2
+        },
+        {
+          "source_text": "Ответ [[7,2],[3,1]].",
+          "claims": [
+            {
+              "op": "product",
+              "a": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "b": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "result": [
+                [
+                  7,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            }
+          ],
+          "step": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "M3",
+    "data": {
+      "final_claim": true,
+      "steps": [
+        {
+          "source_text": "Первая строка результата: [1*2+2*3,1*0+2*1]=[8,2].",
+          "claims": [
+            {
+              "op": "row",
+              "a": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "b": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "row": 1,
+              "result": [
+                "1*2+2*3",
+                "1*0+2*1"
+              ]
+            },
+            {
+              "op": "equal",
+              "left": "1*2+2*3",
+              "right": "8"
+            },
+            {
+              "op": "equal",
+              "left": "1*0+2*1",
+              "right": "2"
+            }
+          ],
+          "step": 1
+        },
+        {
+          "source_text": "Вторая строка: [0*2+1*3,0*0+1*1]=[3,1].",
+          "claims": [
+            {
+              "op": "row",
+              "a": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "b": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "row": 2,
+              "result": [
+                "0*2+1*3",
+                "0*0+1*1"
+              ]
+            },
+            {
+              "op": "equal",
+              "left": "0*2+1*3",
+              "right": "3"
+            },
+            {
+              "op": "equal",
+              "left": "0*0+1*1",
+              "right": "1"
+            }
+          ],
+          "step": 2
+        },
+        {
+          "source_text": "Ответ [[8,2],[3,1]].",
+          "claims": [
+            {
+              "op": "product",
+              "a": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "b": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "result": [
+                [
+                  8,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            }
+          ],
+          "step": 3
+        }
+      ]
+    }
+  }
+]

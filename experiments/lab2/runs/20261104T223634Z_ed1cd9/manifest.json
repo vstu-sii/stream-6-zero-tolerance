@@ -1,0 +1,27 @@
+{
+  "python": "3.12.10",
+  "sympy": "1.14.0",
+  "mpmath": "1.3.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "llm_calls": 0,
+  "protected_files_unchanged": true,
+  "timing": "single sequential execution per case, excludes import, manual transcription and file IO",
+  "files": {
+    "boundary_inputs.json": "f9469cb4469aa0a7508f370a6acca6c99affc63d209916ab1dfd58be17b25de1",
+    "boundary_references.json": "fbbed54b40147e8f1680c641f3007a935bc7d7707ff167916ba3c908029fbeb7",
+    "inputs.json": "7179f0c457d1658f468758444f355298ff90b48971b83b6a544fc7a4a70d120d",
+    "protected_hashes.json": "fc63286963054dd470f43e1842b174b3c1e80d7fd5ace6f0ad0611a2df71f392",
+    "README.md": "0d06eb9a99de91121e8ba6154da0c95ff9b7cdad9624261e8895894cc7dce81f",
+    "references.json": "1e2a821e771bbb2082638ceb5f6cbc8fa46ca7df485f9943c45060ad9e5de6e8",
+    "requirements.txt": "a5028e29657998bdeca951e3f696d421b46efc36bcb573acda11ded7bc4b3e0a",
+    "run.py": "a170013cceae57926f061fc6f7207c2b3d3259285ee64906f456c11b197144a9",
+    "source_cases.json": "4d010d1fda05961c64b61a68553e07fe3acb6f2f78f434c5ab8d944693743c87",
+    "test_verifier.py": "f3fbb37977c86c7c732a3239cc77c456084ff5bdf03a8ad45439655cf79d153a",
+    "verifier.py": "905bc3e60b5caada86088782a3f0474e7d8e211bc035c834f0ef2aa0088a04e7"
+  },
+  "baseline_files": {
+    "experiments\\lab1\\results\\evaluated.json": "c89a53525afa8fbce5bac4f4d697e56f782a696dc05c1ef5f0442fa49d8a2929",
+    "experiments\\lab1\\evaluation.json": "f86f8a979217911f2fca31aceb38d2b7adfa654bc5ae55434279c97f7e3f03c3",
+    "experiments\\lab1\\results\\comparison.csv": "5a5dda6958f189f312d0b792283e81f42365114d0f102b963c7f64706a0f3d85"
+  }
+}

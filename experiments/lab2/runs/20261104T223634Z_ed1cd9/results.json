@@ -1,0 +1,1087 @@
+[
+  {
+    "group": "lab1",
+    "id": "D1",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_error",
+      "first_error_step": null,
+      "detected_error_steps": [
+        2
+      ],
+      "error_type": null,
+      "coverage": 0.5,
+      "steps": [
+        {
+          "step": 1,
+          "status": "unverified",
+          "checks": [
+            {
+              "status": "unverified",
+              "reason": "unsupported natural-language rule or operation"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "status": "verified_error",
+          "checks": [
+            {
+              "status": "verified_error",
+              "reason": "symbolic derivative difference: 12*x + 4",
+              "op": "derivative",
+              "arithmetic_basis": false
+            }
+          ]
+        }
+      ],
+      "student_message": "Обнаружено математическое расхождение в шаге 2. Предыдущие шаги могли быть проверены не полностью.",
+      "llm_calls": 0
+    },
+    "seconds": 0.039431500001228414,
+    "error": null,
+    "expected": {
+      "status": "verified_error",
+      "first_error_step": 2,
+      "error_type": "conceptual",
+      "hint": "Какова производная внутренней функции?",
+      "expression": "diff((3*x+1)**2,x)",
+      "expected": "18*x+6"
+    },
+    "status_matches": true,
+    "first_step_matches": false
+  },
+  {
+    "group": "lab1",
+    "id": "D2",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_error",
+      "first_error_step": 2,
+      "detected_error_steps": [
+        2
+      ],
+      "error_type": "arithmetic",
+      "coverage": 1.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "symbolic derivative difference: 0",
+              "op": "derivative",
+              "arithmetic_basis": false
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "status": "verified_error",
+          "checks": [
+            {
+              "status": "verified_error",
+              "reason": "nonzero rational difference: 3",
+              "op": "equal",
+              "arithmetic_basis": true
+            }
+          ]
+        }
+      ],
+      "student_message": "Проверьте вычисление в шаге 2.",
+      "llm_calls": 0
+    },
+    "seconds": 0.00047679999988758937,
+    "error": null,
+    "expected": {
+      "status": "verified_error",
+      "first_error_step": 2,
+      "error_type": "arithmetic",
+      "hint": "Проверь умножение постоянного слагаемого.",
+      "expression": "diff((3*x+1)**2,x)",
+      "expected": "18*x+6"
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "lab1",
+    "id": "D3",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_correct",
+      "first_error_step": null,
+      "detected_error_steps": [],
+      "error_type": "none",
+      "coverage": 1.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "symbolic derivative difference: 0",
+              "op": "derivative",
+              "arithmetic_basis": false
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "symbolic derivative difference: 0",
+              "op": "derivative",
+              "arithmetic_basis": false
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "symbolic derivative difference: 0",
+              "op": "derivative",
+              "arithmetic_basis": false
+            }
+          ]
+        }
+      ],
+      "student_message": "Записанные утверждения проверены. Их связь с исходной задачей и полнота решения не проверены.",
+      "llm_calls": 0
+    },
+    "seconds": 0.002531399997678818,
+    "error": null,
+    "expected": {
+      "status": "verified_correct",
+      "first_error_step": null,
+      "error_type": "none",
+      "hint": "Подтвердить корректность.",
+      "expression": "diff(x**3-2*x,x)",
+      "expected": "3*x**2-2"
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "lab1",
+    "id": "L1",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_error",
+      "first_error_step": 2,
+      "detected_error_steps": [
+        2
+      ],
+      "error_type": null,
+      "coverage": 1.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "direct substitution into numerator and denominator",
+              "op": "zero_form",
+              "arithmetic_basis": false
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "status": "verified_error",
+          "checks": [
+            {
+              "status": "verified_error",
+              "reason": "two-sided rational limit difference: 2",
+              "op": "limit",
+              "arithmetic_basis": false
+            }
+          ]
+        }
+      ],
+      "student_message": "Обнаружено математическое расхождение в шаге 2. Предыдущие шаги могли быть проверены не полностью.",
+      "llm_calls": 0
+    },
+    "seconds": 0.014354699997056741,
+    "error": null,
+    "expected": {
+      "status": "verified_error",
+      "first_error_step": 2,
+      "error_type": "conceptual",
+      "hint": "Что означает неопределённость 0/0?",
+      "expression": "limit((x**2-1)/(x-1),x,1)",
+      "expected": "2"
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "lab1",
+    "id": "L2",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_error",
+      "first_error_step": 2,
+      "detected_error_steps": [
+        2
+      ],
+      "error_type": "arithmetic",
+      "coverage": 1.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "rational identity",
+              "op": "equal",
+              "arithmetic_basis": false
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "status": "verified_error",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "two-sided rational limit difference: 0",
+              "op": "limit",
+              "arithmetic_basis": false
+            },
+            {
+              "status": "verified_error",
+              "reason": "nonzero rational difference: -1",
+              "op": "equal",
+              "arithmetic_basis": true
+            }
+          ]
+        }
+      ],
+      "student_message": "Проверьте вычисление в шаге 2.",
+      "llm_calls": 0
+    },
+    "seconds": 0.003171100001054583,
+    "error": null,
+    "expected": {
+      "status": "verified_error",
+      "first_error_step": 2,
+      "error_type": "arithmetic",
+      "hint": "Проверь последнее сложение.",
+      "expression": "limit((x**2-4)/(x-2),x,2)",
+      "expected": "4"
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "lab1",
+    "id": "L3",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_correct",
+      "first_error_step": null,
+      "detected_error_steps": [],
+      "error_type": "none",
+      "coverage": 1.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "rational identity",
+              "op": "equal",
+              "arithmetic_basis": false
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "rational identity",
+              "op": "equal",
+              "arithmetic_basis": false
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "two-sided rational limit difference: 0",
+              "op": "limit",
+              "arithmetic_basis": false
+            }
+          ]
+        }
+      ],
+      "student_message": "Записанные утверждения проверены. Их связь с исходной задачей и полнота решения не проверены.",
+      "llm_calls": 0
+    },
+    "seconds": 0.0045678999995288905,
+    "error": null,
+    "expected": {
+      "status": "verified_correct",
+      "first_error_step": null,
+      "error_type": "none",
+      "hint": "Подтвердить корректность.",
+      "expression": "limit((x**2-9)/(x-3),x,3)",
+      "expected": "6"
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "lab1",
+    "id": "M1",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_error",
+      "first_error_step": null,
+      "detected_error_steps": [
+        2
+      ],
+      "error_type": null,
+      "coverage": 0.5,
+      "steps": [
+        {
+          "step": 1,
+          "status": "unverified",
+          "checks": [
+            {
+              "status": "unverified",
+              "reason": "unsupported natural-language rule or operation"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "status": "verified_error",
+          "checks": [
+            {
+              "status": "verified_error",
+              "reason": "exact matrix product comparison",
+              "op": "product",
+              "arithmetic_basis": false
+            }
+          ]
+        }
+      ],
+      "student_message": "Обнаружено математическое расхождение в шаге 2. Предыдущие шаги могли быть проверены не полностью.",
+      "llm_calls": 0
+    },
+    "seconds": 0.0003321999975014478,
+    "error": null,
+    "expected": {
+      "status": "verified_error",
+      "first_error_step": 1,
+      "error_type": "conceptual",
+      "hint": "Как вычисляется элемент произведения через строку и столбец?",
+      "expression": "Matrix([[1,2],[0,1]])*Matrix([[2,0],[3,1]])",
+      "expected": "Matrix([[8,2],[3,1]])"
+    },
+    "status_matches": true,
+    "first_step_matches": false
+  },
+  {
+    "group": "lab1",
+    "id": "M2",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_error",
+      "first_error_step": 2,
+      "detected_error_steps": [
+        2,
+        3
+      ],
+      "error_type": "arithmetic",
+      "coverage": 1.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "exact matrix product comparison",
+              "op": "cell",
+              "arithmetic_basis": false
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "status": "verified_error",
+          "checks": [
+            {
+              "status": "verified_error",
+              "reason": "nonzero rational difference: 1",
+              "op": "equal",
+              "arithmetic_basis": true
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "status": "verified_error",
+          "checks": [
+            {
+              "status": "verified_error",
+              "reason": "exact matrix product comparison",
+              "op": "product",
+              "arithmetic_basis": false
+            }
+          ]
+        }
+      ],
+      "student_message": "Проверьте вычисление в шаге 2.",
+      "llm_calls": 0
+    },
+    "seconds": 0.0006245000004128087,
+    "error": null,
+    "expected": {
+      "status": "verified_error",
+      "first_error_step": 2,
+      "error_type": "arithmetic",
+      "hint": "Пересчитай сумму для элемента (1,1).",
+      "expression": "Matrix([[1,2],[0,1]])*Matrix([[2,0],[3,1]])",
+      "expected": "Matrix([[8,2],[3,1]])"
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "lab1",
+    "id": "M3",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_correct",
+      "first_error_step": null,
+      "detected_error_steps": [],
+      "error_type": "none",
+      "coverage": 1.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "exact matrix product comparison",
+              "op": "row",
+              "arithmetic_basis": false
+            },
+            {
+              "status": "verified_correct",
+              "reason": "rational identity",
+              "op": "equal",
+              "arithmetic_basis": false
+            },
+            {
+              "status": "verified_correct",
+              "reason": "rational identity",
+              "op": "equal",
+              "arithmetic_basis": false
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "exact matrix product comparison",
+              "op": "row",
+              "arithmetic_basis": false
+            },
+            {
+              "status": "verified_correct",
+              "reason": "rational identity",
+              "op": "equal",
+              "arithmetic_basis": false
+            },
+            {
+              "status": "verified_correct",
+              "reason": "rational identity",
+              "op": "equal",
+              "arithmetic_basis": false
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "exact matrix product comparison",
+              "op": "product",
+              "arithmetic_basis": false
+            }
+          ]
+        }
+      ],
+      "student_message": "Записанные утверждения проверены. Их связь с исходной задачей и полнота решения не проверены.",
+      "llm_calls": 0
+    },
+    "seconds": 0.0008726999985810835,
+    "error": null,
+    "expected": {
+      "status": "verified_correct",
+      "first_error_step": null,
+      "error_type": "none",
+      "hint": "Подтвердить корректность.",
+      "expression": "Matrix([[1,2],[0,1]])*Matrix([[2,0],[3,1]])",
+      "expected": "Matrix([[8,2],[3,1]])"
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "boundary",
+    "id": "E1",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_correct",
+      "first_error_step": null,
+      "detected_error_steps": [],
+      "error_type": "none",
+      "coverage": 1.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "symbolic derivative difference: 0",
+              "op": "derivative",
+              "arithmetic_basis": false
+            }
+          ]
+        }
+      ],
+      "student_message": "Записанные утверждения проверены. Их связь с исходной задачей и полнота решения не проверены.",
+      "llm_calls": 0
+    },
+    "seconds": 0.0012231000000610948,
+    "error": null,
+    "expected": {
+      "status": "verified_correct",
+      "first_error_step": null
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "boundary",
+    "id": "E2",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_correct",
+      "first_error_step": null,
+      "detected_error_steps": [],
+      "error_type": "none",
+      "coverage": 1.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "rational identity",
+              "op": "equal",
+              "arithmetic_basis": false
+            }
+          ]
+        }
+      ],
+      "student_message": "Записанные утверждения проверены. Их связь с исходной задачей и полнота решения не проверены.",
+      "llm_calls": 0
+    },
+    "seconds": 0.0012630999990506098,
+    "error": null,
+    "expected": {
+      "status": "verified_correct",
+      "first_error_step": null
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "boundary",
+    "id": "E3",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "unverified",
+      "first_error_step": null,
+      "detected_error_steps": [],
+      "error_type": null,
+      "coverage": 0.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "unverified",
+          "checks": [
+            {
+              "status": "unverified",
+              "reason": "domains differ; missing exclusions"
+            }
+          ]
+        }
+      ],
+      "student_message": "Полная проверка недоступна: требуется уточнение или поддерживаемая запись.",
+      "llm_calls": 0
+    },
+    "seconds": 0.0004903000008198433,
+    "error": null,
+    "expected": {
+      "status": "unverified",
+      "first_error_step": null
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "boundary",
+    "id": "E4",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_correct",
+      "first_error_step": null,
+      "detected_error_steps": [],
+      "error_type": "none",
+      "coverage": 1.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "rational identity",
+              "op": "equal",
+              "arithmetic_basis": false
+            }
+          ]
+        }
+      ],
+      "student_message": "Записанные утверждения проверены. Их связь с исходной задачей и полнота решения не проверены.",
+      "llm_calls": 0
+    },
+    "seconds": 0.002043799999228213,
+    "error": null,
+    "expected": {
+      "status": "verified_correct",
+      "first_error_step": null
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "boundary",
+    "id": "E5",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "unverified",
+      "first_error_step": null,
+      "detected_error_steps": [],
+      "error_type": null,
+      "coverage": 0.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "unverified",
+          "checks": [
+            {
+              "status": "unverified",
+              "reason": "two-sided finite limit unavailable"
+            }
+          ]
+        }
+      ],
+      "student_message": "Полная проверка недоступна: требуется уточнение или поддерживаемая запись.",
+      "llm_calls": 0
+    },
+    "seconds": 0.000548999996681232,
+    "error": null,
+    "expected": {
+      "status": "unverified",
+      "first_error_step": null
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "boundary",
+    "id": "E6",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "unverified",
+      "first_error_step": null,
+      "detected_error_steps": [],
+      "error_type": null,
+      "coverage": 0.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "unverified",
+          "checks": [
+            {
+              "status": "unverified",
+              "reason": "incompatible matrix dimensions"
+            }
+          ]
+        }
+      ],
+      "student_message": "Полная проверка недоступна: требуется уточнение или поддерживаемая запись.",
+      "llm_calls": 0
+    },
+    "seconds": 0.00015980000171111897,
+    "error": null,
+    "expected": {
+      "status": "unverified",
+      "first_error_step": null
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "boundary",
+    "id": "E7",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_error",
+      "first_error_step": null,
+      "detected_error_steps": [
+        2
+      ],
+      "error_type": null,
+      "coverage": 0.5,
+      "steps": [
+        {
+          "step": 1,
+          "status": "unverified",
+          "checks": [
+            {
+              "status": "unverified",
+              "reason": "unsupported natural-language rule or operation"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "status": "verified_error",
+          "checks": [
+            {
+              "status": "verified_error",
+              "reason": "nonzero rational difference: -1",
+              "op": "equal",
+              "arithmetic_basis": false
+            }
+          ]
+        }
+      ],
+      "student_message": "Обнаружено математическое расхождение в шаге 2. Предыдущие шаги могли быть проверены не полностью.",
+      "llm_calls": 0
+    },
+    "seconds": 7.929999992484227e-05,
+    "error": null,
+    "expected": {
+      "status": "verified_error",
+      "first_error_step": null
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "boundary",
+    "id": "E8",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "unverified",
+      "first_error_step": null,
+      "detected_error_steps": [],
+      "error_type": null,
+      "coverage": 0.5,
+      "steps": [
+        {
+          "step": 1,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "rational identity",
+              "op": "equal",
+              "arithmetic_basis": false
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "status": "unverified",
+          "checks": [
+            {
+              "status": "unverified",
+              "reason": "unsupported natural-language rule or operation"
+            }
+          ]
+        }
+      ],
+      "student_message": "Полная проверка недоступна: требуется уточнение или поддерживаемая запись.",
+      "llm_calls": 0
+    },
+    "seconds": 5.869999949936755e-05,
+    "error": null,
+    "expected": {
+      "status": "unverified",
+      "first_error_step": null
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "boundary",
+    "id": "E9",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "unverified",
+      "first_error_step": null,
+      "detected_error_steps": [],
+      "error_type": null,
+      "coverage": 0.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "unverified",
+          "checks": [
+            {
+              "status": "unverified",
+              "reason": "only bounded rational arithmetic and x supported"
+            }
+          ]
+        }
+      ],
+      "student_message": "Полная проверка недоступна: требуется уточнение или поддерживаемая запись.",
+      "llm_calls": 0
+    },
+    "seconds": 5.3499999921768904e-05,
+    "error": null,
+    "expected": {
+      "status": "unverified",
+      "first_error_step": null
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "boundary",
+    "id": "E10",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_correct",
+      "first_error_step": null,
+      "detected_error_steps": [],
+      "error_type": "none",
+      "coverage": 1.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "exact matrix product comparison",
+              "op": "product",
+              "arithmetic_basis": false
+            }
+          ]
+        }
+      ],
+      "student_message": "Записанные утверждения проверены. Их связь с исходной задачей и полнота решения не проверены.",
+      "llm_calls": 0
+    },
+    "seconds": 0.00019719999909284525,
+    "error": null,
+    "expected": {
+      "status": "verified_correct",
+      "first_error_step": null
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "boundary",
+    "id": "E11",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_error",
+      "first_error_step": 1,
+      "detected_error_steps": [
+        1
+      ],
+      "error_type": null,
+      "coverage": 1.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "verified_error",
+          "checks": [
+            {
+              "status": "verified_error",
+              "reason": "symbolic derivative difference: 3*x**2 - 2*x",
+              "op": "derivative",
+              "arithmetic_basis": false
+            }
+          ]
+        }
+      ],
+      "student_message": "Обнаружено математическое расхождение в шаге 1. Предыдущие шаги могли быть проверены не полностью.",
+      "llm_calls": 0
+    },
+    "seconds": 0.0013526000002457295,
+    "error": null,
+    "expected": {
+      "status": "verified_error",
+      "first_error_step": 1
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "boundary",
+    "id": "E12",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "verified_error",
+      "first_error_step": 1,
+      "detected_error_steps": [
+        1
+      ],
+      "error_type": null,
+      "coverage": 1.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "verified_error",
+          "checks": [
+            {
+              "status": "verified_error",
+              "reason": "nonzero rational difference: x**2 - x",
+              "op": "equal",
+              "arithmetic_basis": false
+            }
+          ]
+        }
+      ],
+      "student_message": "Обнаружено математическое расхождение в шаге 1. Предыдущие шаги могли быть проверены не полностью.",
+      "llm_calls": 0
+    },
+    "seconds": 0.0010017999993578997,
+    "error": null,
+    "expected": {
+      "status": "verified_error",
+      "first_error_step": 1
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  },
+  {
+    "group": "boundary",
+    "id": "E13",
+    "result": {
+      "method_version": "2",
+      "verification_scope": "submitted_claims",
+      "solution_status": "unverified",
+      "status": "unverified",
+      "first_error_step": null,
+      "detected_error_steps": [],
+      "error_type": null,
+      "coverage": 1.0,
+      "steps": [
+        {
+          "step": 1,
+          "status": "verified_correct",
+          "checks": [
+            {
+              "status": "verified_correct",
+              "reason": "rational identity",
+              "op": "equal",
+              "arithmetic_basis": false
+            }
+          ]
+        }
+      ],
+      "student_message": "Полная проверка недоступна: требуется уточнение или поддерживаемая запись.",
+      "llm_calls": 0
+    },
+    "seconds": 8.280000110971741e-05,
+    "error": null,
+    "expected": {
+      "status": "unverified",
+      "first_error_step": null
+    },
+    "status_matches": true,
+    "first_step_matches": true
+  }
+]

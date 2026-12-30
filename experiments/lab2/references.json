@@ -1,0 +1,74 @@
+{
+  "D1": {
+    "status": "verified_error",
+    "first_error_step": 2,
+    "error_type": "conceptual",
+    "hint": "Какова производная внутренней функции?",
+    "expression": "diff((3*x+1)**2,x)",
+    "expected": "18*x+6"
+  },
+  "D2": {
+    "status": "verified_error",
+    "first_error_step": 2,
+    "error_type": "arithmetic",
+    "hint": "Проверь умножение постоянного слагаемого.",
+    "expression": "diff((3*x+1)**2,x)",
+    "expected": "18*x+6"
+  },
+  "D3": {
+    "status": "verified_correct",
+    "first_error_step": null,
+    "error_type": "none",
+    "hint": "Подтвердить корректность.",
+    "expression": "diff(x**3-2*x,x)",
+    "expected": "3*x**2-2"
+  },
+  "L1": {
+    "status": "verified_error",
+    "first_error_step": 2,
+    "error_type": "conceptual",
+    "hint": "Что означает неопределённость 0/0?",
+    "expression": "limit((x**2-1)/(x-1),x,1)",
+    "expected": "2"
+  },
+  "L2": {
+    "status": "verified_error",
+    "first_error_step": 2,
+    "error_type": "arithmetic",
+    "hint": "Проверь последнее сложение.",
+    "expression": "limit((x**2-4)/(x-2),x,2)",
+    "expected": "4"
+  },
+  "L3": {
+    "status": "verified_correct",
+    "first_error_step": null,
+    "error_type": "none",
+    "hint": "Подтвердить корректность.",
+    "expression": "limit((x**2-9)/(x-3),x,3)",
+    "expected": "6"
+  },
+  "M1": {
+    "status": "verified_error",
+    "first_error_step": 1,
+    "error_type": "conceptual",
+    "hint": "Как вычисляется элемент произведения через строку и столбец?",
+    "expression": "Matrix([[1,2],[0,1]])*Matrix([[2,0],[3,1]])",
+    "expected": "Matrix([[8,2],[3,1]])"
+  },
+  "M2": {
+    "status": "verified_error",
+    "first_error_step": 2,
+    "error_type": "arithmetic",
+    "hint": "Пересчитай сумму для элемента (1,1).",
+    "expression": "Matrix([[1,2],[0,1]])*Matrix([[2,0],[3,1]])",
+    "expected": "Matrix([[8,2],[3,1]])"
+  },
+  "M3": {
+    "status": "verified_correct",
+    "first_error_step": null,
+    "error_type": "none",
+    "hint": "Подтвердить корректность.",
+    "expression": "Matrix([[1,2],[0,1]])*Matrix([[2,0],[3,1]])",
+    "expected": "Matrix([[8,2],[3,1]])"
+  }
+}
