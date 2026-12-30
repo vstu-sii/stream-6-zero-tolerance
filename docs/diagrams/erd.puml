@@ -1,0 +1,48 @@
+@startuml
+title Учебный цикл — логическая ERD по контракту AI-API
+hide circle
+skinparam shadowing false
+skinparam linetype ortho
+entity "Попытка с обратной связью" as Attempt {
+  * request_id : UUID <<PK>>
+  --
+  exercise_id : UUID <<FK, для самостоятельной>>
+  topic, task : условие исходной попытки
+  assumptions : условия применимости
+  independence_reported : самоотчёт самостоятельной попытки
+  --
+  verification_scope = submitted_claims
+  verification_status : результат проверки утверждений
+  solution_status = unverified
+  coverage, limitations, degraded
+  first_error_step, error_type : при наличии оснований
+  student_message : публичный ответ
+}
+entity "Представленный шаг" as Step {
+  * request_id : UUID <<PK, FK>>
+  * step : исходный номер <<PK>>
+  --
+  text : действие студента
+  status : статус проверки шага
+}
+entity "Выданное упражнение" as Exercise {
+  * exercise_id : UUID <<PK>>
+  --
+  request_id : UUID запроса выдачи
+  * source_request_id : UUID исходной обратной связи <<FK>>
+  topic, task, skill
+  student_message : инструкция
+}
+Attempt ||--|{ Step : steps
+Attempt ||--o{ Exercise : служит основанием выдачи
+Exercise |o--o{ Attempt : принимает самостоятельные попытки
+legend bottom
+  POST /ai/feedback создаёт исходную попытку с шагами и возвращает Feedback.
+  POST /ai/exercises/next связывает упражнение с исходной попыткой через source_request_id.
+  POST /ai/exercises/{exercise_id}/attempts получает тему и условие из выданного упражнения.
+  Идентификатор запроса выдачи отличается по назначению от exercise_id и source_request_id.
+  Статусы утверждений: verified_correct, verified_error, unverified.
+  Самостоятельность для пилота фиксирует наблюдатель. Самоотчёт и покрытие шагов
+  сами по себе не подтверждают успешный перенос навыка.
+endlegend
+@enduml
