@@ -1,0 +1,190 @@
+{
+  "model": "qwen3:8b",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "rows": [
+    {
+      "case": "D1",
+      "request": {
+        "task": "Найти производную (3*x+1)^2.",
+        "topic": "derivatives",
+        "steps": [
+          {
+            "step": 1,
+            "text": "Применяю правило цепочки."
+          },
+          {
+            "step": 2,
+            "text": "Производная равна 2*(3*x+1)."
+          }
+        ]
+      },
+      "response": {
+        "request_id": "dd73d2b8-62f6-417e-ad81-ebc820ae48a5",
+        "verification_scope": "submitted_claims",
+        "solution_status": "unverified",
+        "verification_status": "verified_error",
+        "first_error_step": null,
+        "error_type": null,
+        "student_message": "Обнаружено математическое расхождение в шаге 2. Предыдущие шаги могли быть проверены не полностью.",
+        "limitations": [
+          {
+            "code": "task_link_unverified",
+            "message": "Связь записи с задачей и полнота решения не подтверждены."
+          },
+          {
+            "code": "partial_coverage",
+            "message": "Часть записи вне поддерживаемой грамматики."
+          }
+        ],
+        "degraded": false,
+        "steps": [
+          {
+            "step": 1,
+            "status": "unverified"
+          },
+          {
+            "step": 2,
+            "status": "verified_error"
+          }
+        ],
+        "coverage": {
+          "checked_steps": 1,
+          "total_steps": 2,
+          "ratio": 0.5
+        }
+      },
+      "api_ms": 56.08870000105526,
+      "stages_ms": {
+        "math": "53.349",
+        "llm": "0.000"
+      },
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "case": "D2",
+      "request": {
+        "task": "Найти производную (3*x+1)^2.",
+        "topic": "derivatives",
+        "steps": [
+          {
+            "step": 1,
+            "text": "Производная равна 2*(3*x+1)*3."
+          },
+          {
+            "step": 2,
+            "text": "Раскрывая скобки, получаю 18*x+3."
+          }
+        ]
+      },
+      "response": {
+        "request_id": "cd2af6ad-19ed-4b16-bc4f-11b8638cb829",
+        "verification_scope": "submitted_claims",
+        "solution_status": "unverified",
+        "verification_status": "verified_error",
+        "first_error_step": 2,
+        "error_type": "arithmetic",
+        "student_message": "Проверьте вычисление в шаге 2.",
+        "limitations": [
+          {
+            "code": "task_link_unverified",
+            "message": "Связь записи с задачей и полнота решения не подтверждены."
+          },
+          {
+            "code": "time_budget_exhausted",
+            "message": "Использована проверенная шаблонная подсказка."
+          }
+        ],
+        "degraded": true,
+        "steps": [
+          {
+            "step": 1,
+            "status": "verified_correct"
+          },
+          {
+            "step": 2,
+            "status": "verified_error"
+          }
+        ],
+        "coverage": {
+          "checked_steps": 2,
+          "total_steps": 2,
+          "ratio": 1.0
+        }
+      },
+      "api_ms": 3670.7045000002836,
+      "stages_ms": {
+        "math": "0.775",
+        "llm": "3667.557"
+      },
+      "calls": 1,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "case": "D3",
+      "request": {
+        "task": "Найти производную x^3-2*x.",
+        "topic": "derivatives",
+        "steps": [
+          {
+            "step": 1,
+            "text": "Производная x^3 равна 3*x^2."
+          },
+          {
+            "step": 2,
+            "text": "Производная -2*x равна -2."
+          },
+          {
+            "step": 3,
+            "text": "Ответ: 3*x^2-2."
+          }
+        ]
+      },
+      "response": {
+        "request_id": "fd3362e7-e5f5-4d59-9cad-064772dceb72",
+        "verification_scope": "submitted_claims",
+        "solution_status": "unverified",
+        "verification_status": "verified_correct",
+        "first_error_step": null,
+        "error_type": "none",
+        "student_message": "Записанные утверждения проверены. Их связь с исходной задачей и полнота решения не проверены.",
+        "limitations": [
+          {
+            "code": "task_link_unverified",
+            "message": "Связь записи с задачей и полнота решения не подтверждены."
+          }
+        ],
+        "degraded": false,
+        "steps": [
+          {
+            "step": 1,
+            "status": "verified_correct"
+          },
+          {
+            "step": 2,
+            "status": "verified_correct"
+          },
+          {
+            "step": 3,
+            "status": "verified_correct"
+          }
+        ],
+        "coverage": {
+          "checked_steps": 3,
+          "total_steps": 3,
+          "ratio": 1.0
+        }
+      },
+      "api_ms": 5.899100000533508,
+      "stages_ms": {
+        "math": "3.031",
+        "llm": "0.000"
+      },
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  ]
+}
